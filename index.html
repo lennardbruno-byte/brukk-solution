@@ -42,6 +42,20 @@
 <article class="card"><h3>Website Setup</h3><p>Plan and launch a business or portfolio website.</p><a class="btn alt" href="#contact">Request Quote →</a></article>
 <article class="card"><h3>Server Administration</h3><p>Discuss Windows or Linux setup, maintenance, and support.</p><a class="btn alt" href="#contact">Request Quote →</a></article>
 <article class="card"><h3>Monthly IT Support</h3><p>Ask about ongoing support tailored to your environment.</p><a class="btn alt" href="#contact">Request Quote →</a></article>
+  <script>
+document.querySelectorAll('a[href="#contact"]').forEach(link => {
+  if (!link.textContent.includes('Request Quote')) return;
+
+  link.addEventListener('click', () => {
+    const service = link.closest('article')?.querySelector('h3')?.textContent.trim();
+    const message = document.querySelector('#contact textarea');
+    if (!service || !message) return;
+
+    const details = message.value.replace(/^Service requested: [^\n]*\n*/, '');
+    message.value = `Service requested: ${service}\n\n${details}`;
+  });
+});
+</script>
 </div>
 <p class="note">Online payment and checkout are not enabled. No payments are collected on this website.</p>
 </section></main><footer>© <span id="year"></span> BruKK Solution · Innovate. Secure. Support.</footer><script>document.getElementById('year').textContent=new Date().getFullYear()</script></body></html>
